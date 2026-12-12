@@ -28,6 +28,7 @@ import { createEventsRouter } from './modules/events/events.routes';
 import { EventsService } from './modules/events/events.service';
 import { createHealthRouter } from './modules/health/health.routes';
 import { SystemClock, type Clock } from './shared/clock';
+import { ForbiddenError } from './shared/errors';
 import { logger } from './shared/logger';
 import { extractSchemaName } from './shared/prisma';
 
@@ -53,7 +54,7 @@ export function createApp({ config, prisma, clock = new SystemClock() }: CreateA
           callback(null, true);
           return;
         }
-        callback(new Error('Origin not allowed by CORS'));
+        callback(new ForbiddenError('Origin not allowed by CORS.', 'CORS_FORBIDDEN'));
       },
       credentials: true,
     }),

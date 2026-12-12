@@ -252,7 +252,7 @@ Full module-by-module metrics are documented in [docs/TEST_REPORT.md](docs/TEST_
 1. **PostgreSQL (Neon)**: Provision a Neon project and copy both the pooled `DATABASE_URL` and direct `DIRECT_URL`.
 2. **Backend (Render / Railway)**:
    - Root Directory: `backend`
-   - Build Command: `npm ci && npm run prisma:generate && npm run build`
+   - Build Command: `npm ci --include=dev && npm run prisma:generate && npm run build`
    - Release / Pre-Deploy Command: `npm run prisma:migrate:deploy`
    - Start Command: `npm start` (`node dist/server.js`)
    - Environment Variables: `NODE_ENV=production`, `DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET`, `CORS_ORIGIN=https://<your-vercel-domain>`, `COOKIE_SECURE=true`, `COOKIE_SAME_SITE=none`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.

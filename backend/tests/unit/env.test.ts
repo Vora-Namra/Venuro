@@ -23,8 +23,14 @@ describe('Environment configuration validation', () => {
     expect(config.COOKIE_SAME_SITE).toBe('lax');
   });
 
-  it('rejects short JWT_SECRET and invalid DATABASE_URL', () => {
+  it('rejects short JWT_SECRET, invalid DATABASE_URL, and SameSite=none without COOKIE_SECURE', () => {
     expect(() => parseEnv({ ...validEnv, JWT_SECRET: 'short' })).toThrow();
     expect(() => parseEnv({ ...validEnv, DATABASE_URL: 'not-a-url' })).toThrow();
+    expect(() =>
+      parseEnv({ ...validEnv, COOKIE_SAME_SITE: 'none', COOKIE_SECURE: 'false' }),
+    ).toThrow();
+    expect(
+      parseEnv({ ...validEnv, COOKIE_SAME_SITE: 'none', COOKIE_SECURE: 'true' }).COOKIE_SECURE,
+    ).toBe(true);
   });
 });
