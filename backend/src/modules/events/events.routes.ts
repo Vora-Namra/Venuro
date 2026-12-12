@@ -4,6 +4,7 @@ import { requireAuth, requireRole } from '../../middleware/auth';
 import { requireCsrf } from '../../middleware/csrf';
 import { validateBody, validateQuery } from '../../middleware/validate';
 import { asyncHandler } from '../../shared/http';
+import type { AdminController } from '../admin/admin.controller';
 import type { BookingsController } from '../bookings/bookings.controller';
 import { bookTicketsSchema } from '../bookings/bookings.domain';
 import type { EventsController } from './events.controller';
@@ -18,6 +19,7 @@ import {
 export function createEventsRouter(
   eventsController: EventsController,
   bookingsController: BookingsController,
+  adminController: AdminController,
   config: AppConfig,
   bookingRateLimiter: RequestHandler,
 ): Router {
@@ -40,6 +42,12 @@ export function createEventsRouter(
   );
 
   router.get('/:id', asyncHandler(eventsController.getById));
+  router.get(
+    '/:id/bookings',
+    authenticate,
+    requireAdmin,
+    asyncHandler(adminController.getEventBookings),
+  );
 
   // Admin mutations
   router.post(

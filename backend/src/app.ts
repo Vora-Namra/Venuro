@@ -10,6 +10,10 @@ import { openApiSpec } from './docs/openapi';
 import { correlationIdMiddleware } from './middleware/correlationId';
 import { errorHandler } from './middleware/errorHandler';
 import { createRateLimiter } from './middleware/rateLimit';
+import { AdminController } from './modules/admin/admin.controller';
+import { PrismaAdminRepository } from './modules/admin/admin.repository';
+import { createAdminRouter } from './modules/admin/admin.routes';
+import { AdminService } from './modules/admin/admin.service';
 import { AuthController } from './modules/auth/auth.controller';
 import { PrismaAuthRepository } from './modules/auth/auth.repository';
 import { createAuthRouter } from './modules/auth/auth.routes';
@@ -95,14 +99,25 @@ export function createApp({ config, prisma, clock = new SystemClock() }: CreateA
   const bookingsService = new BookingsService(bookingsRepo, clock);
   const bookingsController = new BookingsController(bookingsService);
 
+  const adminRepo = new PrismaAdminRepository(prisma);
+  const adminService = new AdminService(adminRepo);
+  const adminController = new AdminController(adminService);
+
   // Routes
   app.use('/api', createHealthRouter(prisma));
   app.use('/api/auth', createAuthRouter(authController, config, authRateLimiter));
   app.use(
     '/api/events',
-    createEventsRouter(eventsController, bookingsController, config, bookingRateLimiter),
+    createEventsRouter(
+      eventsController,
+      bookingsController,
+      adminController,
+      config,
+      bookingRateLimiter,
+    ),
   );
   app.use('/api/bookings', createBookingsRouter(bookingsController, config));
+  app.use('/api/admin', createAdminRouter(adminController, config));
 
   // OpenAPI Docs
   app.get('/api/docs.json', (_req, res) => {

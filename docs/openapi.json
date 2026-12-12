@@ -357,6 +357,42 @@
         }
       }
     },
+    "/api/events/{id}/bookings": {
+      "get": {
+        "summary": "List event seat totals and attendee bookings (Admin only)",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Event bookings report"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/api/admin/users": {
+      "get": {
+        "summary": "List all registered users with booking counts (Admin only)",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Users summary list"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
     "/api/events/{id}/book": {
       "post": {
         "summary": "Atomically book tickets (supports Idempotency-Key)",
