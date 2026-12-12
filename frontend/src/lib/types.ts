@@ -71,6 +71,48 @@ export interface BookingItem {
   };
 }
 
+export interface AdminUserSummary {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  createdAt: string;
+  confirmedBookingsCount: number;
+  totalTicketsBooked: number;
+}
+
+export interface AdminEventBookingAttendee {
+  id: string;
+  bookingReference: string;
+  ticketCount: number;
+  unitPrice: string;
+  totalPrice: string;
+  status: BookingStatus;
+  bookedAt: string;
+  cancelledAt: string | null;
+  user: {
+    id: string;
+    name: string;
+    email: string;
+  };
+}
+
+export interface AdminEventBookingsReport {
+  event: {
+    id: string;
+    eventCode: string;
+    name: string;
+    venue: string;
+    category: EventCategory;
+    eventDate: string;
+    status: EventStatus;
+    totalSeats: number;
+    availableSeats: number;
+    bookedSeats: number;
+  };
+  bookings: AdminEventBookingAttendee[];
+}
+
 export interface ApiSuccessResponse<T> {
   success: true;
   data: T;

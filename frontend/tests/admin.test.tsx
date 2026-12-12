@@ -131,15 +131,115 @@ describe('Admin Console, Event Details & Role Guards', () => {
     renderAt('/admin');
 
     expect(await screen.findByText('Craft Engineering Summit')).toBeInTheDocument();
-    expect(screen.getByText('150 / 200')).toBeInTheDocument();
+    expect(screen.getByText('50', { exact: true })).toBeInTheDocument();
+    expect(screen.getByText(/150 avail/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Seats' }));
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Add Seats' }));
     await waitFor(() => {
-      expect(screen.getByText('175 / 225')).toBeInTheDocument();
+      expect(screen.getByText(/175 avail/i)).toBeInTheDocument();
     });
+  });
+
+  it('allows ADMIN to inspect event attendee bookings and switch to Users directory', async () => {
+    const user = userEvent.setup();
+
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.includes('/auth/me')) {
+        return new Response(
+          JSON.stringify({
+            success: true,
+            data: {
+              user: {
+                id: 'admin-1',
+                name: 'Admin User',
+                email: 'admin@venuro.local',
+                role: 'ADMIN',
+                createdAt: '2026-12-12T00:00:00.000Z',
+              },
+            },
+          }),
+          { status: 200 },
+        );
+      }
+      if (url.includes('/events/admin/all')) {
+        return new Response(
+          JSON.stringify({
+            success: true,
+            data: [sampleEvent],
+            meta: { page: 1, limit: 20, total: 1, totalPages: 1 },
+          }),
+          { status: 200 },
+        );
+      }
+      if (url.includes(`/events/${sampleEvent.id}/bookings`)) {
+        return new Response(
+          JSON.stringify({
+            success: true,
+            data: {
+              event: {
+                ...sampleEvent,
+                bookedSeats: 50,
+              },
+              bookings: [
+                {
+                  id: 'bk-99',
+                  bookingReference: 'VEN-20261212-AAA111',
+                  ticketCount: 4,
+                  unitPrice: '250.00',
+                  totalPrice: '1000.00',
+                  status: 'CONFIRMED',
+                  bookedAt: '2026-12-12T10:00:00.000Z',
+                  cancelledAt: null,
+                  user: {
+                    id: 'u1',
+                    name: 'Alice Attendee',
+                    email: 'alice@venuro.local',
+                  },
+                },
+              ],
+            },
+          }),
+          { status: 200 },
+        );
+      }
+      if (url.includes('/admin/users')) {
+        return new Response(
+          JSON.stringify({
+            success: true,
+            data: [
+              {
+                id: 'u1',
+                name: 'Alice Attendee',
+                email: 'alice@venuro.local',
+                role: 'USER',
+                createdAt: '2026-12-12T00:00:00.000Z',
+                confirmedBookingsCount: 1,
+                totalTicketsBooked: 4,
+              },
+            ],
+            meta: { page: 1, limit: 25, total: 1, totalPages: 1 },
+          }),
+          { status: 200 },
+        );
+      }
+      return new Response('{}', { status: 404 });
+    });
+
+    renderAt('/admin');
+
+    await user.click(await screen.findByRole('button', { name: 'Bookings' }));
+    expect(await screen.findByText('Event Bookings & Attendees')).toBeInTheDocument();
+    expect(await screen.findByText('Alice Attendee')).toBeInTheDocument();
+    expect(screen.getByText(/VEN-20261212-AAA111/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Close modal' }));
+    await user.click(screen.getByRole('tab', { name: 'Users' }));
+
+    expect(await screen.findByText('alice@venuro.local')).toBeInTheDocument();
   });
 
   it('renders Event Details page with full event metadata', async () => {
