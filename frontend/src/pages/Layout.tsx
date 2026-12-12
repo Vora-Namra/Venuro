@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CalendarDays, LogOut, Menu, Shield, Ticket, User as UserIcon, X } from 'lucide-react';
+import { LogOut, Menu, Shield, Ticket, User as UserIcon, X } from 'lucide-react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { Button } from '../design-system/Button';
 import { useAuth } from '../features/auth/useAuth';
@@ -33,10 +33,7 @@ export function Layout() {
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
             <NavLink to="/" end className={navLinkClass}>
-              <span className="inline-flex items-center gap-1.5">
-                <CalendarDays className="h-4 w-4" aria-hidden="true" />
-                Discover
-              </span>
+              Discover
             </NavLink>
 
             {user && (

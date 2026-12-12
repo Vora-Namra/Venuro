@@ -85,14 +85,30 @@ export function EventFilters({ filters, onChange, onReset }: EventFiltersProps) 
         <Input
           label="From date"
           type="date"
+          className="cursor-pointer"
           value={filters.startDate ?? ''}
+          onClick={(e) => {
+            try {
+              e.currentTarget.showPicker?.();
+            } catch {
+              // Ignore browsers blocking programmatic showPicker
+            }
+          }}
           onChange={(e) => onChange({ startDate: e.target.value, page: 1 })}
         />
 
         <Input
           label="To date"
           type="date"
+          className="cursor-pointer"
           value={filters.endDate ?? ''}
+          onClick={(e) => {
+            try {
+              e.currentTarget.showPicker?.();
+            } catch {
+              // Ignore browsers blocking programmatic showPicker
+            }
+          }}
           onChange={(e) => onChange({ endDate: e.target.value, page: 1 })}
         />
 
