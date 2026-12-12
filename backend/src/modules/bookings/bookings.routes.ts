@@ -5,10 +5,7 @@ import { requireCsrf } from '../../middleware/csrf';
 import { asyncHandler } from '../../shared/http';
 import type { BookingsController } from './bookings.controller';
 
-export function createBookingsRouter(
-  controller: BookingsController,
-  config: AppConfig,
-): Router {
+export function createBookingsRouter(controller: BookingsController, config: AppConfig): Router {
   const router = Router();
   const authenticate = requireAuth(config.JWT_SECRET, config.COOKIE_NAME);
   const csrfProtect = requireCsrf(config.CSRF_COOKIE_NAME);

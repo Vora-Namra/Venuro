@@ -5,7 +5,8 @@ type BadgeTone = 'neutral' | 'confirmed' | 'cancelled' | 'warning' | 'danger' | 
 const toneClasses: Record<BadgeTone, string> = {
   neutral: 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] border-[var(--border-subtle)]',
   confirmed: 'bg-[var(--status-confirmed-bg)] text-[var(--status-confirmed-fg)] border-[#c3e4d1]',
-  cancelled: 'bg-[var(--status-cancelled-bg)] text-[var(--status-cancelled-fg)] border-[var(--border-subtle)]',
+  cancelled:
+    'bg-[var(--status-cancelled-bg)] text-[var(--status-cancelled-fg)] border-[var(--border-subtle)]',
   warning: 'bg-[var(--status-warning-bg)] text-[var(--status-warning-fg)] border-[#f2d2b6]',
   danger: 'bg-[var(--status-danger-bg)] text-[var(--status-danger-fg)] border-[#efc4c4]',
   accent: 'bg-[#faece8] text-[var(--accent)] border-[#f0c7bd]',

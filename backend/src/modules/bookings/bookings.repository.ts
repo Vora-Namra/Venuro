@@ -279,7 +279,9 @@ export class PrismaBookingsRepository implements BookingsRepository {
           data: {
             status: 'COMPLETED',
             responseStatus: 201,
-            responseBody: serializeBookingForIdempotency(mapped) as unknown as Prisma.InputJsonValue,
+            responseBody: serializeBookingForIdempotency(
+              mapped,
+            ) as unknown as Prisma.InputJsonValue,
             bookingId: mapped.id,
           },
         });

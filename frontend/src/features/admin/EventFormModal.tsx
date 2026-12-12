@@ -144,11 +144,7 @@ export function EventFormModal({
             error={errors.eventCode?.message}
             {...register('eventCode')}
           />
-          <Select
-            label="Category"
-            error={errors.category?.message}
-            {...register('category')}
-          >
+          <Select label="Category" error={errors.category?.message} {...register('category')}>
             {EVENT_CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
                 {CATEGORY_LABELS[cat]}

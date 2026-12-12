@@ -37,19 +37,11 @@ describe('Booking domain rules & validation', () => {
     ).toThrow(/archived/i);
 
     expect(() =>
-      validateBookingEligibility(
-        { status: 'ACTIVE', eventDate: past, availableSeats: 10 },
-        2,
-        now,
-      ),
+      validateBookingEligibility({ status: 'ACTIVE', eventDate: past, availableSeats: 10 }, 2, now),
     ).toThrow(/started/i);
 
     expect(() =>
-      validateBookingEligibility(
-        { status: 'ACTIVE', eventDate: now, availableSeats: 10 },
-        2,
-        now,
-      ),
+      validateBookingEligibility({ status: 'ACTIVE', eventDate: now, availableSeats: 10 }, 2, now),
     ).toThrow(/started/i);
 
     expect(() =>

@@ -19,8 +19,7 @@ export function calculateDecimalTotal(unitPriceDecimal: string, tickets: number)
   if (!match || !Number.isInteger(tickets) || tickets < 1) {
     return '0.00';
   }
-  const minor =
-    BigInt(match[1] ?? '0') * 100n + BigInt((match[2] ?? '').padEnd(2, '0'));
+  const minor = BigInt(match[1] ?? '0') * 100n + BigInt((match[2] ?? '').padEnd(2, '0'));
   const total = minor * BigInt(tickets);
   const whole = total / 100n;
   const cents = total % 100n;

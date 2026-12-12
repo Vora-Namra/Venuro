@@ -40,12 +40,12 @@ function buildSearchQuery(params: EventSearchParams): string {
 
   const hasFilters = Boolean(
     params.q?.trim() ||
-      params.venue?.trim() ||
-      params.category ||
-      params.startDate ||
-      params.endDate ||
-      params.minPrice?.trim() ||
-      params.maxPrice?.trim(),
+    params.venue?.trim() ||
+    params.category ||
+    params.startDate ||
+    params.endDate ||
+    params.minPrice?.trim() ||
+    params.maxPrice?.trim(),
   );
 
   return hasFilters ? `/events/search?${qs.toString()}` : `/events?${qs.toString()}`;

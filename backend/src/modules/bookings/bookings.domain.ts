@@ -97,10 +97,7 @@ export function validateCancellationEligibility(
 }
 
 export function buildBookingRequestHash(eventId: string, tickets: number): string {
-  return crypto
-    .createHash('sha256')
-    .update(JSON.stringify({ eventId, tickets }))
-    .digest('hex');
+  return crypto.createHash('sha256').update(JSON.stringify({ eventId, tickets })).digest('hex');
 }
 
 export function generateBookingReference(now: Date): string {

@@ -27,7 +27,8 @@ export function DiscoveryPage() {
   const [filters, setFilters] = useState<EventSearchParams>(DEFAULT_FILTERS);
   const { data, isLoading, isError, error } = useUpcomingEvents(filters);
 
-  const featuredEvent = filters.page === 1 && !filters.q && !filters.category ? data?.items[0] : undefined;
+  const featuredEvent =
+    filters.page === 1 && !filters.q && !filters.category ? data?.items[0] : undefined;
 
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6">
@@ -89,7 +90,10 @@ export function DiscoveryPage() {
       )}
 
       {isLoading ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading events">
+        <div
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          aria-label="Loading events"
+        >
           {Array.from({ length: 6 }).map((_, i) => (
             <Skeleton key={i} className="h-72 w-full" />
           ))}

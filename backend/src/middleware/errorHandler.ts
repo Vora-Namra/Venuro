@@ -4,12 +4,7 @@ import { ZodError } from 'zod';
 import { AppError } from '../shared/errors';
 import { logger } from '../shared/logger';
 
-export function errorHandler(
-  err: unknown,
-  req: Request,
-  res: Response,
-  _next: NextFunction,
-): void {
+export function errorHandler(err: unknown, req: Request, res: Response, _next: NextFunction): void {
   const correlationId = req.correlationId;
 
   if (err instanceof AppError) {

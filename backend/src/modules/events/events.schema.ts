@@ -4,26 +4,27 @@ import { Money } from '../../shared/money';
 
 const categoryValues = Object.values(EventCategory) as [EventCategory, ...EventCategory[]];
 
-const priceSchema = z
-  .union([z.string(), z.number()])
-  .transform((val, ctx) => {
-    try {
-      return Money.fromDecimal(val).toDecimalString();
-    } catch {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'Ticket price must be a non-negative amount with at most 2 decimal places.',
-      });
-      return z.NEVER;
-    }
-  });
+const priceSchema = z.union([z.string(), z.number()]).transform((val, ctx) => {
+  try {
+    return Money.fromDecimal(val).toDecimalString();
+  } catch {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: 'Ticket price must be a non-negative amount with at most 2 decimal places.',
+    });
+    return z.NEVER;
+  }
+});
 
 const eventCodeSchema = z
   .string()
   .trim()
   .min(2, 'Event code must be at least 2 characters')
   .max(50, 'Event code must be at most 50 characters')
-  .regex(/^[A-Za-z0-9_-]+$/, 'Event code may only contain letters, digits, hyphens, and underscores')
+  .regex(
+    /^[A-Za-z0-9_-]+$/,
+    'Event code may only contain letters, digits, hyphens, and underscores',
+  )
   .transform((val) => val.toUpperCase());
 
 export const createEventSchema = z
@@ -65,7 +66,11 @@ export const updateEventSchema = z
 
 export const addSeatsSchema = z
   .object({
-    seats: z.number().int('Seats must be a whole number').min(1, 'Must add at least 1 seat').max(1_000_000),
+    seats: z
+      .number()
+      .int('Seats must be a whole number')
+      .min(1, 'Must add at least 1 seat')
+      .max(1_000_000),
   })
   .strict();
 

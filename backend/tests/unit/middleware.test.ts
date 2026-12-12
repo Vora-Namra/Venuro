@@ -43,7 +43,11 @@ describe('Auth, RBAC, CSRF, and validation middleware', () => {
 
   it('rejects non-admin users on admin routes with 403', async () => {
     const app = buildTestApp();
-    const token = signAccessToken({ sub: 'u1', email: 'u@venuro.local', role: 'USER' }, SECRET, '1h');
+    const token = signAccessToken(
+      { sub: 'u1', email: 'u@venuro.local', role: 'USER' },
+      SECRET,
+      '1h',
+    );
     const res = await request(app)
       .post('/admin-action')
       .set('Cookie', [`auth_token=${token}`, 'csrf_token=abc'])

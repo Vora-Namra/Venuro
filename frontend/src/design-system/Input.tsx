@@ -26,7 +26,10 @@ export const Input = forwardRef<
 
   return (
     <div className="space-y-1.5">
-      <label htmlFor={fieldId} className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+      <label
+        htmlFor={fieldId}
+        className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]"
+      >
         {label}
       </label>
       <input
@@ -61,7 +64,10 @@ export const Textarea = forwardRef<
 
   return (
     <div className="space-y-1.5">
-      <label htmlFor={fieldId} className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+      <label
+        htmlFor={fieldId}
+        className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]"
+      >
         {label}
       </label>
       <textarea
@@ -91,7 +97,10 @@ export const Select = forwardRef<
 
   return (
     <div className="space-y-1.5">
-      <label htmlFor={fieldId} className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+      <label
+        htmlFor={fieldId}
+        className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]"
+      >
         {label}
       </label>
       <select

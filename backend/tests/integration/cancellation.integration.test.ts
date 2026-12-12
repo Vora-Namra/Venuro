@@ -44,19 +44,16 @@ describe('Booking Cancellation & Concurrent Restoration Integration (PostgreSQL)
       password: 'Password123!',
     });
 
-    const evtRes = await admin.agent
-      .post('/api/events')
-      .set('X-CSRF-Token', admin.csrfToken)
-      .send({
-        eventCode: 'CANC-01',
-        name: 'Jazz Gala',
-        description: 'Live show',
-        venue: 'Hall A',
-        category: 'CONCERT',
-        eventDate: '2026-12-20T18:00:00.000Z',
-        ticketPrice: '50.00',
-        totalSeats: 10,
-      });
+    const evtRes = await admin.agent.post('/api/events').set('X-CSRF-Token', admin.csrfToken).send({
+      eventCode: 'CANC-01',
+      name: 'Jazz Gala',
+      description: 'Live show',
+      venue: 'Hall A',
+      category: 'CONCERT',
+      eventDate: '2026-12-20T18:00:00.000Z',
+      ticketPrice: '50.00',
+      totalSeats: 10,
+    });
     const eventId = evtRes.body.data.id as string;
 
     const bookRes = await owner.agent
@@ -71,12 +68,8 @@ describe('Booking Cancellation & Concurrent Restoration Integration (PostgreSQL)
     expect(forbidden.status).toBe(403);
 
     const [c1, c2] = await Promise.all([
-      owner.agent
-        .post(`/api/bookings/${bookingId}/cancel`)
-        .set('X-CSRF-Token', owner.csrfToken),
-      owner.agent
-        .post(`/api/bookings/${bookingId}/cancel`)
-        .set('X-CSRF-Token', owner.csrfToken),
+      owner.agent.post(`/api/bookings/${bookingId}/cancel`).set('X-CSRF-Token', owner.csrfToken),
+      owner.agent.post(`/api/bookings/${bookingId}/cancel`).set('X-CSRF-Token', owner.csrfToken),
     ]);
 
     expect([c1.status, c2.status].sort()).toEqual([200, 409]);

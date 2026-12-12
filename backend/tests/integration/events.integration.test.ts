@@ -34,49 +34,40 @@ describe('Events CRUD, Search, Seats & Archival Integration (PostgreSQL)', () =>
       password: 'AdminPassword123!',
     });
 
-    const e1 = await admin.agent
-      .post('/api/events')
-      .set('X-CSRF-Token', admin.csrfToken)
-      .send({
-        eventCode: 'SYMPH-01',
-        name: 'Winter Symphony',
-        description: 'Classical night',
-        venue: 'Grand Opera',
-        category: 'CONCERT',
-        eventDate: '2026-12-25T19:00:00.000Z',
-        ticketPrice: '120.00',
-        totalSeats: 100,
-      });
+    const e1 = await admin.agent.post('/api/events').set('X-CSRF-Token', admin.csrfToken).send({
+      eventCode: 'SYMPH-01',
+      name: 'Winter Symphony',
+      description: 'Classical night',
+      venue: 'Grand Opera',
+      category: 'CONCERT',
+      eventDate: '2026-12-25T19:00:00.000Z',
+      ticketPrice: '120.00',
+      totalSeats: 100,
+    });
     expect(e1.status).toBe(201);
 
-    const dup = await admin.agent
-      .post('/api/events')
-      .set('X-CSRF-Token', admin.csrfToken)
-      .send({
-        eventCode: 'symph-01',
-        name: 'Dup',
-        description: 'Dup',
-        venue: 'Grand Opera',
-        category: 'CONCERT',
-        eventDate: '2026-12-26T19:00:00.000Z',
-        ticketPrice: '90.00',
-        totalSeats: 50,
-      });
+    const dup = await admin.agent.post('/api/events').set('X-CSRF-Token', admin.csrfToken).send({
+      eventCode: 'symph-01',
+      name: 'Dup',
+      description: 'Dup',
+      venue: 'Grand Opera',
+      category: 'CONCERT',
+      eventDate: '2026-12-26T19:00:00.000Z',
+      ticketPrice: '90.00',
+      totalSeats: 50,
+    });
     expect(dup.status).toBe(409);
 
-    await admin.agent
-      .post('/api/events')
-      .set('X-CSRF-Token', admin.csrfToken)
-      .send({
-        eventCode: 'CONF-01',
-        name: 'Systems Craft Conf',
-        description: 'Tech talks',
-        venue: 'Expo Hall',
-        category: 'CONFERENCE',
-        eventDate: '2026-12-28T09:00:00.000Z',
-        ticketPrice: '250.00',
-        totalSeats: 300,
-      });
+    await admin.agent.post('/api/events').set('X-CSRF-Token', admin.csrfToken).send({
+      eventCode: 'CONF-01',
+      name: 'Systems Craft Conf',
+      description: 'Tech talks',
+      venue: 'Expo Hall',
+      category: 'CONFERENCE',
+      eventDate: '2026-12-28T09:00:00.000Z',
+      ticketPrice: '250.00',
+      totalSeats: 300,
+    });
 
     const searchRes = await request(ctx.app).get(
       '/api/events/search?category=CONCERT&minPrice=100&maxPrice=150&name=Symphony',

@@ -68,9 +68,7 @@ export function BookingCard({
           </Button>
         ) : (
           isConfirmed && (
-            <span className="text-xs text-[var(--text-muted)]">
-              Cancellation window closed
-            </span>
+            <span className="text-xs text-[var(--text-muted)]">Cancellation window closed</span>
           )
         )}
       </div>

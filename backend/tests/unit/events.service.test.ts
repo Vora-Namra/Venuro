@@ -4,7 +4,10 @@ import { BusinessRuleError, ConflictError, NotFoundError } from '../../src/share
 import { EventsService } from '../../src/modules/events/events.service';
 import type { EventRecord, EventsRepository } from '../../src/modules/events/events.repository';
 
-function createInMemoryEventsRepo(initial: EventRecord[] = [], bookingsByEvent: Record<string, number> = {}): EventsRepository {
+function createInMemoryEventsRepo(
+  initial: EventRecord[] = [],
+  bookingsByEvent: Record<string, number> = {},
+): EventsRepository {
   const events = [...initial];
   return {
     findById: vi.fn(async (id: string) => events.find((e) => e.id === id) ?? null),
@@ -61,8 +64,14 @@ function createInMemoryEventsRepo(initial: EventRecord[] = [], bookingsByEvent: 
       const idx = events.findIndex((e) => e.id === id);
       if (idx >= 0) events.splice(idx, 1);
     }),
-    listUpcoming: vi.fn(async () => ({ items: events.filter((e) => e.status === 'ACTIVE'), total: events.length })),
-    searchUpcoming: vi.fn(async () => ({ items: events.filter((e) => e.status === 'ACTIVE'), total: events.length })),
+    listUpcoming: vi.fn(async () => ({
+      items: events.filter((e) => e.status === 'ACTIVE'),
+      total: events.length,
+    })),
+    searchUpcoming: vi.fn(async () => ({
+      items: events.filter((e) => e.status === 'ACTIVE'),
+      total: events.length,
+    })),
     listAdminAll: vi.fn(async () => ({ items: events, total: events.length })),
   };
 }
@@ -160,7 +169,10 @@ describe('EventsService', () => {
       availableSeats: 50,
     };
 
-    const repo = createInMemoryEventsRepo([baseEvent, emptyEvent], { 'evt-booked': 1, 'evt-empty': 0 });
+    const repo = createInMemoryEventsRepo([baseEvent, emptyEvent], {
+      'evt-booked': 1,
+      'evt-empty': 0,
+    });
     const service = new EventsService(repo, clock);
 
     const res1 = await service.deleteOrArchiveEvent('evt-booked');

@@ -1,10 +1,6 @@
 import rateLimit from 'express-rate-limit';
 
-export function createRateLimiter(options: {
-  windowMs: number;
-  max: number;
-  enabled: boolean;
-}) {
+export function createRateLimiter(options: { windowMs: number; max: number; enabled: boolean }) {
   return rateLimit({
     windowMs: options.windowMs,
     max: options.max,

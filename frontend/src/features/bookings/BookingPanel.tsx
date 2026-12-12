@@ -196,7 +196,11 @@ export function BookingPanel({ event }: { event: EventItem }) {
             onClick={handleBook}
           >
             <Ticket className="h-4 w-4" aria-hidden="true" />
-            {soldOut ? 'Sold Out' : started ? 'Sales Closed' : `Book ${tickets} Ticket${tickets > 1 ? 's' : ''}`}
+            {soldOut
+              ? 'Sold Out'
+              : started
+                ? 'Sales Closed'
+                : `Book ${tickets} Ticket${tickets > 1 ? 's' : ''}`}
           </Button>
         ) : (
           <Link

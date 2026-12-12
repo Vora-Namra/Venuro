@@ -96,14 +96,20 @@ export const openApiSpec = {
     '/api/auth/login': {
       post: {
         summary: 'Authenticate and issue HttpOnly JWT + CSRF cookies',
-        responses: { '200': { description: 'Authenticated' }, '401': { description: 'Invalid credentials' } },
+        responses: {
+          '200': { description: 'Authenticated' },
+          '401': { description: 'Invalid credentials' },
+        },
       },
     },
     '/api/auth/me': {
       get: {
         summary: 'Fetch current authenticated user profile',
         security: [{ cookieAuth: [] }],
-        responses: { '200': { description: 'Current user' }, '401': { description: 'Unauthorized' } },
+        responses: {
+          '200': { description: 'Current user' },
+          '401': { description: 'Unauthorized' },
+        },
       },
     },
     '/api/auth/logout': {
@@ -114,11 +120,18 @@ export const openApiSpec = {
       },
     },
     '/api/events': {
-      get: { summary: 'List upcoming active events (paginated & sorted)', responses: { '200': { description: 'Event list' } } },
+      get: {
+        summary: 'List upcoming active events (paginated & sorted)',
+        responses: { '200': { description: 'Event list' } },
+      },
       post: {
         summary: 'Create event (Admin only)',
         security: [{ cookieAuth: [], csrfHeader: [] }],
-        responses: { '201': { description: 'Created' }, '403': { description: 'Forbidden' }, '409': { description: 'Duplicate event code' } },
+        responses: {
+          '201': { description: 'Created' },
+          '403': { description: 'Forbidden' },
+          '409': { description: 'Duplicate event code' },
+        },
       },
     },
     '/api/events/search': {
@@ -128,16 +141,26 @@ export const openApiSpec = {
       },
     },
     '/api/events/{id}': {
-      get: { summary: 'Get event details', responses: { '200': { description: 'Event details' }, '404': { description: 'Not found' } } },
+      get: {
+        summary: 'Get event details',
+        responses: { '200': { description: 'Event details' }, '404': { description: 'Not found' } },
+      },
       put: {
         summary: 'Update event (Admin only)',
         security: [{ cookieAuth: [], csrfHeader: [] }],
-        responses: { '200': { description: 'Updated' }, '403': { description: 'Forbidden' }, '409': { description: 'Conflict' } },
+        responses: {
+          '200': { description: 'Updated' },
+          '403': { description: 'Forbidden' },
+          '409': { description: 'Conflict' },
+        },
       },
       delete: {
         summary: 'Delete or archive event (Admin only)',
         security: [{ cookieAuth: [], csrfHeader: [] }],
-        responses: { '200': { description: 'Archived or deleted' }, '403': { description: 'Forbidden' } },
+        responses: {
+          '200': { description: 'Archived or deleted' },
+          '403': { description: 'Forbidden' },
+        },
       },
     },
     '/api/events/{id}/add-seats': {
@@ -171,7 +194,10 @@ export const openApiSpec = {
       get: {
         summary: 'Get authenticated user booking history',
         security: [{ cookieAuth: [] }],
-        responses: { '200': { description: 'Bookings list' }, '401': { description: 'Unauthorized' } },
+        responses: {
+          '200': { description: 'Bookings list' },
+          '401': { description: 'Unauthorized' },
+        },
       },
     },
     '/api/bookings/{id}/cancel': {

@@ -38,9 +38,7 @@ export function LoginPage() {
       await login(values);
       navigate(from, { replace: true });
     } catch (err) {
-      setServerError(
-        err instanceof ApiClientError ? err.message : 'Unable to sign in right now.',
-      );
+      setServerError(err instanceof ApiClientError ? err.message : 'Unable to sign in right now.');
     }
   };
 

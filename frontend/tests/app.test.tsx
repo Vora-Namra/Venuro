@@ -51,9 +51,12 @@ describe('Venuro Frontend Integration & Accessibility', () => {
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
       const url = String(input);
       if (url.includes('/auth/me')) {
-        return new Response(JSON.stringify({ success: false, error: { code: 'UNAUTHORIZED', message: 'No' } }), {
-          status: 401,
-        });
+        return new Response(
+          JSON.stringify({ success: false, error: { code: 'UNAUTHORIZED', message: 'No' } }),
+          {
+            status: 401,
+          },
+        );
       }
       if (url.includes('/events')) {
         return new Response(
@@ -178,9 +181,12 @@ describe('Venuro Frontend Integration & Accessibility', () => {
   it('validates login form inputs and shows accessible error alerts', async () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-      new Response(JSON.stringify({ success: false, error: { code: 'UNAUTHORIZED', message: 'No' } }), {
-        status: 401,
-      }),
+      new Response(
+        JSON.stringify({ success: false, error: { code: 'UNAUTHORIZED', message: 'No' } }),
+        {
+          status: 401,
+        },
+      ),
     );
 
     const Wrapper = createWrapper('/login');

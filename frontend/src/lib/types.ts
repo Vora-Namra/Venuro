@@ -1,13 +1,7 @@
 export type Role = 'USER' | 'ADMIN';
 
 export type EventCategory =
-  | 'CONCERT'
-  | 'CONFERENCE'
-  | 'SPORTS'
-  | 'THEATRE'
-  | 'WORKSHOP'
-  | 'FESTIVAL'
-  | 'OTHER';
+  'CONCERT' | 'CONFERENCE' | 'SPORTS' | 'THEATRE' | 'WORKSHOP' | 'FESTIVAL' | 'OTHER';
 
 export const EVENT_CATEGORIES: EventCategory[] = [
   'CONCERT',

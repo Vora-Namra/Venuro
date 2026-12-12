@@ -20,10 +20,7 @@ export function requireCsrf(csrfCookieName: string): RequestHandler {
     const cookieBuf = Buffer.from(cookieToken);
     const headerBuf = Buffer.from(headerToken);
 
-    if (
-      cookieBuf.length !== headerBuf.length ||
-      !crypto.timingSafeEqual(cookieBuf, headerBuf)
-    ) {
+    if (cookieBuf.length !== headerBuf.length || !crypto.timingSafeEqual(cookieBuf, headerBuf)) {
       return next(new ForbiddenError('Invalid CSRF token.', 'CSRF_INVALID'));
     }
 
