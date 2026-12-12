@@ -199,6 +199,12 @@ describe('Venuro Frontend Integration & Accessibility', () => {
       expect(screen.getByText('Enter a valid email address')).toBeInTheDocument();
       expect(screen.getByText('Password is required')).toBeInTheDocument();
     });
+
+    expect(screen.getByText('admin@venuro.local')).toBeInTheDocument();
+    expect(screen.getByText('VenuroAdmin123!')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Fill Organizer Credentials' }));
+    expect(screen.getByLabelText('Email address')).toHaveValue('admin@venuro.local');
+    expect(screen.getByLabelText('Password')).toHaveValue('VenuroAdmin123!');
   });
 
   it('allows cancelling an eligible booking from My Bookings with confirmation modal', async () => {

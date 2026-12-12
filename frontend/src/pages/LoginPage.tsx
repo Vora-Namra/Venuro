@@ -16,6 +16,9 @@ const loginSchema = z.object({
 
 type LoginValues = z.infer<typeof loginSchema>;
 
+const DEMO_ADMIN_EMAIL = import.meta.env.VITE_DEMO_ADMIN_EMAIL ?? 'admin@venuro.local';
+const DEMO_ADMIN_PASSWORD = import.meta.env.VITE_DEMO_ADMIN_PASSWORD ?? 'VenuroAdmin123!';
+
 export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -27,6 +30,7 @@ export function LoginPage() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
@@ -78,6 +82,31 @@ export function LoginPage() {
             Sign in
           </Button>
         </form>
+
+        <div className="mt-6 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 text-xs">
+          <p className="font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+            Demo Organizer Credentials (For Testing)
+          </p>
+          <div className="mt-2 space-y-1 font-mono-tabular text-[var(--text-primary)]">
+            <p>
+              Email: <span className="font-semibold">{DEMO_ADMIN_EMAIL}</span>
+            </p>
+            <p>
+              Password: <span className="font-semibold">{DEMO_ADMIN_PASSWORD}</span>
+            </p>
+          </div>
+          <Button
+            variant="secondary"
+            size="sm"
+            className="mt-3 w-full"
+            onClick={() => {
+              setValue('email', DEMO_ADMIN_EMAIL, { shouldValidate: true });
+              setValue('password', DEMO_ADMIN_PASSWORD, { shouldValidate: true });
+            }}
+          >
+            Fill Organizer Credentials
+          </Button>
+        </div>
 
         <p className="mt-6 border-t border-[var(--border-subtle)] pt-4 text-center text-xs text-[var(--text-secondary)]">
           New to Venuro?{' '}
