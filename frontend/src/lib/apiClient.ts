@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL ?? '/api';
+const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
 
 export class ApiClientError extends Error {
   constructor(
@@ -26,7 +26,7 @@ function readCookie(name: string): string | null {
 }
 
 async function ensureCsrfToken(): Promise<string | null> {
-  const cookieToken = readCookie('csrf_token');
+  const cookieToken = readCookie('csrf_token') ?? readCookie('csrf');
   if (cookieToken) {
     memoryCsrfToken = cookieToken;
     return cookieToken;
@@ -39,7 +39,7 @@ async function ensureCsrfToken(): Promise<string | null> {
     const res = await fetch(`${API_BASE}/auth/csrf`, { credentials: 'include' });
     if (res.ok) {
       const json = (await res.json()) as { data?: { csrfToken?: string } };
-      const token = json.data?.csrfToken ?? readCookie('csrf_token');
+      const token = json.data?.csrfToken ?? readCookie('csrf_token') ?? readCookie('csrf');
       memoryCsrfToken = token ?? null;
       return memoryCsrfToken;
     }

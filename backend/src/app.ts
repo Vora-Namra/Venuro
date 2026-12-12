@@ -46,7 +46,9 @@ export function createApp({ config, prisma, clock = new SystemClock() }: CreateA
   app.use(correlationIdMiddleware);
   app.use(helmet());
 
-  const allowedOrigins = config.CORS_ORIGIN.split(',').map((o) => o.trim());
+  const allowedOrigins = config.CORS_ORIGIN.split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
   app.use(
     cors({
       origin: (origin, callback) => {
