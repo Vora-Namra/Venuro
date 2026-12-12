@@ -25,6 +25,7 @@ import { EventsService } from './modules/events/events.service';
 import { createHealthRouter } from './modules/health/health.routes';
 import { SystemClock, type Clock } from './shared/clock';
 import { logger } from './shared/logger';
+import { extractSchemaName } from './shared/prisma';
 
 export interface CreateAppDeps {
   config: AppConfig;
@@ -78,6 +79,7 @@ export function createApp({ config, prisma, clock = new SystemClock() }: CreateA
   });
 
   // Composition root
+  const dbSchema = extractSchemaName(config.DATABASE_URL);
   const authRepo = new PrismaAuthRepository(prisma);
   const authService = new AuthService(authRepo, {
     secret: config.JWT_SECRET,
@@ -85,11 +87,11 @@ export function createApp({ config, prisma, clock = new SystemClock() }: CreateA
   });
   const authController = new AuthController(authService, config);
 
-  const eventsRepo = new PrismaEventsRepository(prisma);
+  const eventsRepo = new PrismaEventsRepository(prisma, dbSchema);
   const eventsService = new EventsService(eventsRepo, clock);
   const eventsController = new EventsController(eventsService);
 
-  const bookingsRepo = new PrismaBookingsRepository(prisma);
+  const bookingsRepo = new PrismaBookingsRepository(prisma, dbSchema);
   const bookingsService = new BookingsService(bookingsRepo, clock);
   const bookingsController = new BookingsController(bookingsService);
 

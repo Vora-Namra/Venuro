@@ -1,26 +1,22 @@
 # Venuro — Test Execution Report
 
-## 1. Summary of Verified Local Runs
+## 1. Summary of Verified Runs
 
 | Suite | Command | Framework | Files | Passed | Failed | Skipped | Coverage |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
-| Backend Unit & Property | `npx vitest run --config vitest.config.ts --coverage` | Vitest + `fast-check` + Supertest | 13 | 44 | 0 | 0 | 56.60% overall stmts (unit-only; 100% `bookings.domain.ts`, 97.27% `events.schema.ts`, 100% `auth.schema.ts`, 94.59% `bookings.service.ts`, 90.90% `auth.service.ts`, 98.97% `app.ts`) |
-| Frontend Component & A11y | `npm run test` / `npm run test:coverage` | Vitest + React Testing Library + `axe-core` | 2 | 9 | 0 | 0 | 78.73% stmts/lines (from prior `test:coverage` run; 9/9 passing after latest edit) |
+| Backend Unit, Property & Neon PostgreSQL Integration | `npm run test:coverage` | Vitest + Supertest + `fast-check` + Neon PostgreSQL | 17 | 53 | 0 | 0 | **84.67%** stmts/lines, **77.34%** branches, **85.18%** funcs (`bookings` 96.49%, `auth` 81.02%, `events` 80.07%, `shared` 92.03%, `app.ts` 99.00%) |
+| Frontend Component & A11y | `npm run test` / `npm run test:coverage` | Vitest + React Testing Library + `axe-core` | 2 | 9 | 0 | 0 | 78.73% stmts/lines (from `test:coverage`; 9/9 passing after latest edit) |
+| Full-Stack E2E (Desktop & Mobile) | `npm run test:e2e` | Playwright (`desktop-chromium` + `mobile-chromium`) | 1 | 4 | 0 | 0 | Live browser flows against `localhost:4000` + Neon PostgreSQL + `localhost:5173` |
 
 ## 2. Static & Build Checks (Verified Passing)
-- Backend `npm run format:check` (`prettier --check`): **Passed**
-- Backend `npm run lint` (`eslint .`): **Passed (0 errors, 0 warnings)**
-- Backend `npm run typecheck` (`tsc --noEmit`): **Passed**
-- Backend `npm run build` (`tsc -p tsconfig.build.json`): **Passed**
-- Frontend `npm run format:check` (`prettier --check`): **Passed**
-- Frontend `npm run lint` (`eslint .`): **Passed (0 errors, 0 warnings)**
-- Frontend `npm run typecheck` (`tsc -b --noEmit`): **Passed**
-- Frontend `npm run build` (`tsc -b && vite build`): **Passed**
+- Backend `npm run format:check`, `npm run lint` (0 errors/warnings), `npm run typecheck`, `npm run build`: **Passed**
+- Frontend `npm run format:check`, `npm run lint` (0 errors/warnings), `npm run typecheck`, `npm run build`: **Passed**
 
-## 3. Suites Pending Live PostgreSQL / Running App
-- **Backend PostgreSQL Integration & Concurrency (`npm run test:integration`)**: 4 test suites authored (`auth.integration.test.ts`, `events.integration.test.ts`, `bookings.concurrency.integration.test.ts`, `cancellation.integration.test.ts`) targeting a real PostgreSQL instance. Not executed in this local session because the current WiFi DNS resolver (`10.87.198.42`) refused `*.neon.tech` for Prisma's engine (`P1001`) and local PostgreSQL credentials were not configured. Runs automatically in GitHub Actions CI (`postgres:16-alpine` service container) and locally once `DATABASE_URL`/`TEST_DATABASE_URL` resolves.
-- **Playwright E2E (`npm run test:e2e`)**: Authored in `frontend/e2e/booking-flow.spec.ts`; requires both backend (connected to PostgreSQL) and frontend servers running.
+## 3. Suites & Live Checks Executed Against Neon PostgreSQL
+- `npm run prisma:migrate:deploy`: Applied `20261212000000_init` to both `public` and `venuro_test` schemas on Neon Cloud PostgreSQL.
+- `npm run db:seed`: Idempotently seeded `admin@venuro.local` and 4 upcoming 2027 events.
+- `auth.integration.test.ts` (2/2), `events.integration.test.ts` (2/2), `bookings.concurrency.integration.test.ts` (3/3), `cancellation.integration.test.ts` (1/1): All passed against live Neon PostgreSQL (`venuro_test`).
+- Playwright E2E (`booking-flow.spec.ts`): 4/4 passed across Desktop Chrome and Mobile Pixel 7 (registration, discovery, ticket booking, My Bookings, cancellation, and Admin console), capturing 5 screenshots in `screenshots/`.
 
 ## 4. Known Test Limitations
-- Frontend `axe-core` tests run under `jsdom` (which does not implement `HTMLCanvasElement.getContext` for computed color-contrast pixel checks); contrast ratios are verified via design token palette and Playwright Chromium checks.
-- Repository SQL transaction paths (`bookings.repository.ts`, `events.repository.ts`, `auth.repository.ts`) are intentionally excluded from unit mocking and tested against real PostgreSQL in `tests/integration/`.
+- Frontend `axe-core` tests run under `jsdom` (which does not implement `HTMLCanvasElement.prototype.getContext` for computed color-contrast pixel checks); contrast ratios are verified via design token palette.

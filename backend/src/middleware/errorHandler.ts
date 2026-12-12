@@ -38,6 +38,18 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
     return;
   }
 
+  if (err instanceof Prisma.PrismaClientInitializationError) {
+    res.status(503).json({
+      success: false,
+      error: {
+        code: 'DB_UNAVAILABLE',
+        message: 'Database service is temporarily unavailable.',
+        ...(correlationId ? { correlationId } : {}),
+      },
+    });
+    return;
+  }
+
   if (err instanceof Prisma.PrismaClientKnownRequestError) {
     if (err.code === 'P2002') {
       res.status(409).json({
@@ -56,6 +68,17 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
         error: {
           code: 'NOT_FOUND',
           message: 'Requested resource was not found.',
+          ...(correlationId ? { correlationId } : {}),
+        },
+      });
+      return;
+    }
+    if (err.code === 'P2021' || err.code === 'P2022') {
+      res.status(503).json({
+        success: false,
+        error: {
+          code: 'DB_SCHEMA_NOT_READY',
+          message: 'Database schema is not initialized. Please run migrations.',
           ...(correlationId ? { correlationId } : {}),
         },
       });

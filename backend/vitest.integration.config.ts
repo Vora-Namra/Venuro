@@ -5,8 +5,8 @@ export default defineConfig({
     environment: 'node',
     include: ['tests/**/*.test.ts'],
     fileParallelism: false,
-    testTimeout: 15000,
-    hookTimeout: 15000,
+    testTimeout: 45000,
+    hookTimeout: 45000,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json-summary', 'html'],

@@ -16,7 +16,7 @@ describe('Booking Cancellation & Concurrent Restoration Integration (PostgreSQL)
 
   beforeEach(async () => {
     ctx.clock.setNow(new Date('2026-12-12T12:00:00.000Z'));
-    await resetDatabase(ctx.prisma);
+    await resetDatabase(ctx.prisma, ctx.schema);
     await seedAdminUser(ctx.prisma, {
       name: 'Admin',
       email: 'admin@venuro.local',
@@ -60,6 +60,7 @@ describe('Booking Cancellation & Concurrent Restoration Integration (PostgreSQL)
       .post(`/api/events/${eventId}/book`)
       .set('X-CSRF-Token', owner.csrfToken)
       .send({ tickets: 3 });
+    expect(bookRes.status).toBe(201);
     const bookingId = bookRes.body.data.id as string;
 
     const forbidden = await stranger.agent

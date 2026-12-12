@@ -1,5 +1,6 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
+import { Prisma } from '@prisma/client';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
@@ -28,6 +29,9 @@ function buildTestApp() {
     validateBody(z.object({ count: z.number().int().min(1) }).strict()),
     (req, res) => res.json({ count: req.body.count }),
   );
+  app.get('/db-down', () => {
+    throw new Prisma.PrismaClientInitializationError('Can not reach DB', '6.0.0');
+  });
 
   app.use(errorHandler);
   return app;
@@ -107,5 +111,12 @@ describe('Auth, RBAC, CSRF, and validation middleware', () => {
 
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe('VALIDATION_ERROR');
+  });
+
+  it('returns 503 DB_UNAVAILABLE on PrismaClientInitializationError', async () => {
+    const app = buildTestApp();
+    const res = await request(app).get('/db-down');
+    expect(res.status).toBe(503);
+    expect(res.body.error.code).toBe('DB_UNAVAILABLE');
   });
 });

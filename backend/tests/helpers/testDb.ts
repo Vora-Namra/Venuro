@@ -6,7 +6,7 @@ import type { Express } from 'express';
 import { createApp } from '../../src/app';
 import { parseEnv } from '../../src/config/env';
 import { FixedClock } from '../../src/shared/clock';
-import { createPrismaClient } from '../../src/shared/prisma';
+import { createPrismaClient, extractSchemaName } from '../../src/shared/prisma';
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env.test') });
 
@@ -24,15 +24,16 @@ export function createTestContext() {
   });
 
   const prisma = createPrismaClient(databaseUrl);
+  const schema = extractSchemaName(databaseUrl);
   const clock = new FixedClock(new Date('2026-12-12T12:00:00.000Z'));
   const app = createApp({ config, prisma, clock });
 
-  return { prisma, clock, app, config };
+  return { prisma, schema, clock, app, config };
 }
 
-export async function resetDatabase(prisma: PrismaClient): Promise<void> {
+export async function resetDatabase(prisma: PrismaClient, schema = 'venuro_test'): Promise<void> {
   await prisma.$executeRawUnsafe(
-    'TRUNCATE TABLE idempotency_records, bookings, events, users RESTART IDENTITY CASCADE;',
+    `TRUNCATE TABLE "${schema}"."idempotency_records", "${schema}"."bookings", "${schema}"."events", "${schema}"."users" RESTART IDENTITY CASCADE;`,
   );
 }
 

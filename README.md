@@ -105,8 +105,8 @@ cd backend
 npm run format:check
 npm run lint
 npm run typecheck
-npm run test:unit           # 13 files, 44 tests passing
-npm run test:integration    # Real PostgreSQL concurrency, idempotency, cancellation suites
+npm run test:unit           # 13 files, 44 unit & property tests passing
+npm run test:coverage       # 17 files, 53 unit + Neon PostgreSQL integration tests passing (84.67% stmts/lines)
 npm run build
 
 # Frontend
@@ -114,13 +114,23 @@ cd frontend
 npm run format:check
 npm run lint
 npm run typecheck
-npm run test              # 2 files, 9 RTL + axe-core tests passing
-npm run test:coverage     # Coverage breakdown
+npm run test                # 2 files, 9 RTL + axe-core tests passing
+npm run test:coverage       # Coverage breakdown
 npm run build
-npm run test:e2e            # Playwright E2E
+npm run test:e2e            # 4/4 Playwright E2E tests passing (desktop & mobile)
 ```
 
 See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for the complete observed test and coverage report.
+
+---
+
+## Screenshots
+
+- [Event Discovery (Desktop)](screenshots/01-discovery-desktop.png)
+- [Event Details & Booking Confirmation](screenshots/02-event-details-booking.png)
+- [My Bookings & Cancellation](screenshots/03-my-bookings.png)
+- [Admin Box Office Console](screenshots/04-admin-console.png)
+- [Event Discovery (Mobile)](screenshots/05-discovery-mobile.png)
 
 ---
 
@@ -151,7 +161,8 @@ See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for the complete observed test an
 
 ## Known Limitations
 
-- PostgreSQL integration tests (`npm run test:integration`), Playwright E2E (`npm run test:e2e`), live deployment, and live browser screenshots have not been executed in the current local environment due to DNS refusal (`*.neon.tech`) on the local network and missing local PostgreSQL credentials; CI is configured in `.github/workflows/ci.yml` to run full PostgreSQL integration tests automatically.
+- Cloud production hosting (Render/Railway + Vercel) has deployment configuration documented above, while local live verification was executed against Neon Cloud PostgreSQL (`ep-wispy-sound-bew9afea.c-9.us-east-2.aws.neon.tech`) and local Node/Vite servers (`localhost:4000` and `localhost:5173`).
+- Complete unedited AI conversation histories should be exported and placed in `prompts/` before final archive/submission.
 
 ---
 

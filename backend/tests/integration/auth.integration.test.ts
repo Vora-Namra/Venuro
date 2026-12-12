@@ -11,7 +11,7 @@ describe('Auth & RBAC Integration (PostgreSQL)', () => {
   });
 
   beforeEach(async () => {
-    await resetDatabase(ctx.prisma);
+    await resetDatabase(ctx.prisma, ctx.schema);
   });
 
   afterAll(async () => {

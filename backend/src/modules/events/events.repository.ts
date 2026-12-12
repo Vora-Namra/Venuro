@@ -81,7 +81,14 @@ function mapEvent(row: {
 }
 
 export class PrismaEventsRepository implements EventsRepository {
-  constructor(private readonly prisma: PrismaClient) {}
+  private readonly eventsTable: Prisma.Sql;
+
+  constructor(
+    private readonly prisma: PrismaClient,
+    schema = 'public',
+  ) {
+    this.eventsTable = Prisma.raw(`"${schema}"."events"`);
+  }
 
   async findById(id: string): Promise<EventRecord | null> {
     const row = await this.prisma.event.findUnique({ where: { id } });
@@ -135,27 +142,30 @@ export class PrismaEventsRepository implements EventsRepository {
   }
 
   async addSeatsAtomic(id: string, seats: number): Promise<EventRecord | null> {
-    return this.prisma.$transaction(async (tx) => {
-      const locked = await tx.$queryRaw<Array<{ id: string; status: EventStatus }>>`
-        SELECT id, status FROM events WHERE id = ${id}::uuid FOR UPDATE
+    return this.prisma.$transaction(
+      async (tx) => {
+        const locked = await tx.$queryRaw<Array<{ id: string; status: EventStatus }>>`
+        SELECT id, status FROM ${this.eventsTable} WHERE id = ${id}::uuid FOR UPDATE
       `;
-      const row = locked[0];
-      if (!row) {
-        return null;
-      }
-      if (row.status !== 'ACTIVE') {
-        throw new ConflictError('EVENT_ARCHIVED', 'Cannot add seats to an archived event.');
-      }
+        const row = locked[0];
+        if (!row) {
+          return null;
+        }
+        if (row.status !== 'ACTIVE') {
+          throw new ConflictError('EVENT_ARCHIVED', 'Cannot add seats to an archived event.');
+        }
 
-      const updated = await tx.event.update({
-        where: { id },
-        data: {
-          totalSeats: { increment: seats },
-          availableSeats: { increment: seats },
-        },
-      });
-      return mapEvent(updated);
-    });
+        const updated = await tx.event.update({
+          where: { id },
+          data: {
+            totalSeats: { increment: seats },
+            availableSeats: { increment: seats },
+          },
+        });
+        return mapEvent(updated);
+      },
+      { maxWait: 15_000, timeout: 20_000 },
+    );
   }
 
   async countBookingsForEvent(id: string): Promise<number> {

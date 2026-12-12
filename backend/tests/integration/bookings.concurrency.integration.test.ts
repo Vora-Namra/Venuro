@@ -15,7 +15,7 @@ describe('Booking Concurrency & Idempotency Integration (PostgreSQL)', () => {
   });
 
   beforeEach(async () => {
-    await resetDatabase(ctx.prisma);
+    await resetDatabase(ctx.prisma, ctx.schema);
     await seedAdminUser(ctx.prisma, {
       name: 'Admin',
       email: 'admin@venuro.local',
