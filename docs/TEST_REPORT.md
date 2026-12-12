@@ -6,7 +6,7 @@
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
 | Backend Unit & Property | `npm run test:unit` | Vitest + `fast-check` + Supertest | 13 | 44 | 0 | 0 | Verified passing in full suite below |
 | Backend Full Suite + Neon Integration | `npm run test:coverage` (prior 17-file run) + `admin.insights.integration.test.ts` | Vitest + Supertest + Neon PostgreSQL | 18 | 55 | 0 | 0 | **84.67%** stmts/lines on prior 17-file run; +2/2 passing on `admin.insights.integration.test.ts` |
-| Frontend Component & A11y | `npm run test` | Vitest + React Testing Library + `axe-core` | 2 | 10 | 0 | 0 | 78.73% stmts/lines (from prior `test:coverage`; 10/10 passing after latest edit) |
+| Frontend Component & A11y | `npm run test` | Vitest + React Testing Library + `axe-core` | 2 | 11 | 0 | 0 | 78.73% stmts/lines (from prior `test:coverage`; 11/11 passing after latest edit) |
 | Full-Stack E2E (Desktop & Mobile) | `npm run test:e2e` | Playwright (`desktop-chromium` + `mobile-chromium`) | 1 | 4 | 0 | 0 | Live browser flows against `localhost:4000` + Neon PostgreSQL + `localhost:5173` |
 
 ## 2. Static & Build Checks (Verified Passing)

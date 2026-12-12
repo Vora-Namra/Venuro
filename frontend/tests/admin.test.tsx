@@ -242,6 +242,52 @@ describe('Admin Console, Event Details & Role Guards', () => {
     expect(await screen.findByText('alice@venuro.local')).toBeInTheDocument();
   });
 
+  it('shows central Box Office Dashboard quick-access section on home page for organizer (ADMIN) only', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.includes('/auth/me')) {
+        return new Response(
+          JSON.stringify({
+            success: true,
+            data: {
+              user: {
+                id: 'admin-1',
+                name: 'Organizer Admin',
+                email: 'admin@venuro.local',
+                role: 'ADMIN',
+                createdAt: '2026-12-12T00:00:00.000Z',
+              },
+            },
+          }),
+          { status: 200 },
+        );
+      }
+      return new Response(
+        JSON.stringify({
+          success: true,
+          data: [sampleEvent],
+          meta: { page: 1, limit: 9, total: 1, totalPages: 1 },
+        }),
+        { status: 200 },
+      );
+    });
+
+    renderAt('/');
+
+    expect(
+      await screen.findByRole('region', { name: 'Organizer Dashboard Quick Access' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'All Events' })).toHaveAttribute(
+      'href',
+      '/admin?tab=events',
+    );
+    expect(screen.getByRole('link', { name: 'All Users' })).toHaveAttribute(
+      'href',
+      '/admin?tab=users',
+    );
+    expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/admin');
+  });
+
   it('renders Event Details page with full event metadata', async () => {
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
       const url = String(input);

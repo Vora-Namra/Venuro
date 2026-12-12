@@ -114,7 +114,7 @@ cd frontend
 npm run format:check
 npm run lint
 npm run typecheck
-npm run test                # 2 files, 10 RTL + axe-core tests passing
+npm run test                # 2 files, 11 RTL + axe-core tests passing
 npm run test:coverage       # Coverage breakdown
 npm run build
 npm run test:e2e            # 4/4 Playwright E2E tests passing (desktop & mobile)

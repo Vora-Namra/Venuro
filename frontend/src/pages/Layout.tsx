@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LogOut, Menu, Shield, Ticket, User as UserIcon, X } from 'lucide-react';
+import { LayoutDashboard, LogOut, Menu, Ticket, User as UserIcon, X } from 'lucide-react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { Button } from '../design-system/Button';
 import { useAuth } from '../features/auth/useAuth';
@@ -46,11 +46,18 @@ export function Layout() {
             )}
 
             {user?.role === 'ADMIN' && (
-              <NavLink to="/admin" className={navLinkClass}>
-                <span className="inline-flex items-center gap-1.5">
-                  <Shield className="h-4 w-4" aria-hidden="true" />
-                  Admin
-                </span>
+              <NavLink
+                to="/admin"
+                className={({ isActive }) =>
+                  `inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    isActive
+                      ? 'border-[var(--text-primary)] bg-[var(--text-primary)] text-white'
+                      : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
+                  }`
+                }
+              >
+                <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
+                Dashboard
               </NavLink>
             )}
 
@@ -121,9 +128,10 @@ export function Layout() {
               <Link
                 to="/admin"
                 onClick={() => setMobileOpen(false)}
-                className="block py-1 text-sm font-medium text-[var(--text-primary)]"
+                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 text-sm font-semibold text-[var(--text-primary)]"
               >
-                Admin Console
+                <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+                Dashboard
               </Link>
             )}
             <div className="border-t border-[var(--border-subtle)] pt-3">

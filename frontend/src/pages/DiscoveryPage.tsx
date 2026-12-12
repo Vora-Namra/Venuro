@@ -1,9 +1,19 @@
 import { useState } from 'react';
-import { ArrowRight, CalendarX2, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
+import {
+  ArrowRight,
+  CalendarDays,
+  CalendarX2,
+  ChevronLeft,
+  ChevronRight,
+  LayoutDashboard,
+  MapPin,
+  Users,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge } from '../design-system/Badge';
 import { Button } from '../design-system/Button';
 import { Alert, EmptyState, Skeleton } from '../design-system/Feedback';
+import { useAuth } from '../features/auth/useAuth';
 import { EventCard } from '../features/events/EventCard';
 import { EventFilters } from '../features/events/EventFilters';
 import { useUpcomingEvents, type EventSearchParams } from '../features/events/eventQueries';
@@ -24,6 +34,7 @@ const DEFAULT_FILTERS: EventSearchParams = {
 };
 
 export function DiscoveryPage() {
+  const { user } = useAuth();
   const [filters, setFilters] = useState<EventSearchParams>(DEFAULT_FILTERS);
   const { data, isLoading, isError, error } = useUpcomingEvents(filters);
 
@@ -76,6 +87,48 @@ export function DiscoveryPage() {
           </div>
         )}
       </section>
+
+      {user?.role === 'ADMIN' && (
+        <section
+          aria-label="Organizer Dashboard Quick Access"
+          className="flex flex-col items-start justify-between gap-4 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 sm:flex-row sm:items-center"
+        >
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              Organizer Workspace
+            </p>
+            <h2 className="mt-0.5 font-display text-2xl text-[var(--text-primary)]">
+              Box Office Dashboard
+            </h2>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Inspect all published events, seat bookings by attendee, and registered users.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              to="/admin?tab=events"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+            >
+              <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
+              All Events
+            </Link>
+            <Link
+              to="/admin?tab=users"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+            >
+              <Users className="h-3.5 w-3.5" aria-hidden="true" />
+              All Users
+            </Link>
+            <Link
+              to="/admin"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-black"
+            >
+              <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
+              Open Dashboard
+            </Link>
+          </div>
+        </section>
+      )}
 
       <EventFilters
         filters={filters}

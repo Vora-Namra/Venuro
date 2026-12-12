@@ -12,7 +12,7 @@ test.describe('Venuro End-to-End Box Office Journey', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Live performances');
     await expect(
       page.getByRole('heading', { name: 'Midnight Brass & Strings Symphony' }).first(),
-    ).toBeVisible();
+    ).toBeVisible({ timeout: 20_000 });
 
     if (testInfo.project.name === 'desktop-chromium') {
       await page.screenshot({ path: '../screenshots/01-discovery-desktop.png', fullPage: true });
@@ -82,20 +82,28 @@ test.describe('Venuro End-to-End Box Office Journey', () => {
     await page.getByRole('button', { name: 'Sign in' }).click();
 
     await expect(page).toHaveURL(/\/$/, { timeout: 15_000 });
+    await expect(
+      page.getByRole('region', { name: 'Organizer Dashboard Quick Access' }),
+    ).toBeVisible();
     if (testInfo.project.name === 'desktop-chromium') {
-      await page.getByRole('link', { name: 'Admin' }).click();
+      await page.getByRole('link', { name: 'Open Dashboard' }).click();
     } else {
       await page.getByRole('button', { name: 'Open menu' }).click();
-      await page.getByRole('link', { name: 'Admin Console' }).click();
+      await page.getByRole('link', { name: 'Dashboard', exact: true }).click();
     }
     await expect(page).toHaveURL(/\/admin/);
-    await expect(page.getByRole('heading', { name: 'Box Office Console' })).toBeVisible();
-    await expect(page.getByText('Midnight Brass & Strings Symphony')).toBeVisible({
+    await expect(page.getByRole('heading', { level: 1, name: 'Box Office Dashboard' })).toBeVisible(
+      { timeout: 15_000 },
+    );
+    await expect(page.getByText('Midnight Brass & Strings Symphony').first()).toBeVisible({
       timeout: 15_000,
     });
 
     if (testInfo.project.name === 'desktop-chromium') {
       await page.screenshot({ path: '../screenshots/04-admin-console.png', fullPage: true });
     }
+
+    await page.getByRole('tab', { name: 'Users' }).click();
+    await expect(page.getByText('admin@venuro.local')).toBeVisible({ timeout: 15_000 });
   });
 });

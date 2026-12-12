@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CalendarPlus, Pencil, PlusCircle, Trash2, Users } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import { Badge } from '../design-system/Badge';
 import { Button } from '../design-system/Button';
 import { Alert, EmptyState, Skeleton } from '../design-system/Feedback';
@@ -15,9 +16,14 @@ import type { EventItem } from '../lib/types';
 type AdminTab = 'events' | 'users';
 
 export function AdminEventsPage() {
-  const [activeTab, setActiveTab] = useState<AdminTab>('events');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab: AdminTab = searchParams.get('tab') === 'users' ? 'users' : 'events';
   const [eventPage, setEventPage] = useState(1);
   const [userPage, setUserPage] = useState(1);
+
+  const setActiveTab = (tab: AdminTab) => {
+    setSearchParams({ tab });
+  };
 
   const { data, isLoading, isError, error } = useAdminEvents(eventPage);
   const usersQuery = useAdminUsers(userPage, activeTab === 'users');
@@ -33,10 +39,10 @@ export function AdminEventsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
-            Administration
+            Organizer Workspace
           </p>
           <h1 className="mt-1 font-display text-4xl text-[var(--text-primary)]">
-            Box Office Console
+            Box Office Dashboard
           </h1>
           <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
             Manage events, inspect attendee seat bookings, and review registered users.
