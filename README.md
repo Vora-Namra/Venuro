@@ -114,7 +114,8 @@ cd frontend
 npm run format:check
 npm run lint
 npm run typecheck
-npm run test:coverage       # 2 files, 8 RTL + axe-core tests passing (78.73% lines/stmts)
+npm run test              # 2 files, 9 RTL + axe-core tests passing
+npm run test:coverage     # Coverage breakdown
 npm run build
 npm run test:e2e            # Playwright E2E
 ```

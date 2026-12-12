@@ -5,13 +5,13 @@
 | Suite | Command | Framework | Files | Passed | Failed | Skipped | Coverage |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
 | Backend Unit & Property | `npx vitest run --config vitest.config.ts --coverage` | Vitest + `fast-check` + Supertest | 13 | 44 | 0 | 0 | 56.60% overall stmts (unit-only; 100% `bookings.domain.ts`, 97.27% `events.schema.ts`, 100% `auth.schema.ts`, 94.59% `bookings.service.ts`, 90.90% `auth.service.ts`, 98.97% `app.ts`) |
-| Frontend Component & A11y | `npm run test:coverage` | Vitest + React Testing Library + `axe-core` | 2 | 8 | 0 | 0 | 78.73% stmts/lines (92.81% bookings, 89.43% events, 93.25% lib) |
+| Frontend Component & A11y | `npm run test` / `npm run test:coverage` | Vitest + React Testing Library + `axe-core` | 2 | 9 | 0 | 0 | 78.73% stmts/lines (from prior `test:coverage` run; 9/9 passing after latest edit) |
 
 ## 2. Static & Build Checks (Verified Passing)
 - Backend `npm run format:check` (`prettier --check`): **Passed**
 - Backend `npm run lint` (`eslint .`): **Passed (0 errors, 0 warnings)**
 - Backend `npm run typecheck` (`tsc --noEmit`): **Passed**
-- Backend `npm run build` (`tsc -p tsconfig.json`): **Passed**
+- Backend `npm run build` (`tsc -p tsconfig.build.json`): **Passed**
 - Frontend `npm run format:check` (`prettier --check`): **Passed**
 - Frontend `npm run lint` (`eslint .`): **Passed (0 errors, 0 warnings)**
 - Frontend `npm run typecheck` (`tsc -b --noEmit`): **Passed**

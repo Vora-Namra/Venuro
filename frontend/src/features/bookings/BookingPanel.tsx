@@ -16,7 +16,13 @@ function createAttemptKey(): string {
   return `idem-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-export function BookingPanel({ event }: { event: EventItem }) {
+export function BookingPanel({
+  event,
+  isPreviewFallback = false,
+}: {
+  event: EventItem;
+  isPreviewFallback?: boolean;
+}) {
   const { user } = useAuth();
   const [tickets, setTickets] = useState(1);
   const [idempotencyKey, setIdempotencyKey] = useState(createAttemptKey);
@@ -27,7 +33,7 @@ export function BookingPanel({ event }: { event: EventItem }) {
   const archived = event.status === 'ARCHIVED';
   const soldOut = event.availableSeats === 0;
   const maxSelectable = Math.max(1, event.availableSeats);
-  const isDisabled = started || archived || soldOut;
+  const isDisabled = started || archived || soldOut || isPreviewFallback;
 
   const updateTickets = (next: number) => {
     const clamped = Math.max(1, Math.min(maxSelectable, Math.trunc(next)));
@@ -83,6 +89,14 @@ export function BookingPanel({ event }: { event: EventItem }) {
           />
         </div>
       </div>
+
+      {isPreviewFallback && (
+        <div className="mt-4">
+          <Alert tone="info">
+            Preview mode: connect the live database to place real ticket reservations.
+          </Alert>
+        </div>
+      )}
 
       {archived && (
         <div className="mt-4">

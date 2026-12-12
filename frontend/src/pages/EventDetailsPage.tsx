@@ -8,7 +8,9 @@ import { CATEGORY_LABELS, CATEGORY_PLATE_STYLES, formatEventDate } from '../lib/
 
 export function EventDetailsPage() {
   const { id } = useParams<{ id: string }>();
-  const { data: event, isLoading, isError, error } = useEventDetail(id);
+  const { data, isLoading, isError, error } = useEventDetail(id);
+  const event = data?.event;
+  const isPreviewFallback = data?.isPreviewFallback ?? false;
 
   if (isLoading) {
     return (
@@ -105,7 +107,7 @@ export function EventDetailsPage() {
         </div>
 
         <div className="lg:col-span-5">
-          <BookingPanel event={event} />
+          <BookingPanel event={event} isPreviewFallback={isPreviewFallback} />
         </div>
       </div>
     </div>

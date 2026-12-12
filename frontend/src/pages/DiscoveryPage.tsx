@@ -83,6 +83,13 @@ export function DiscoveryPage() {
         onReset={() => setFilters(DEFAULT_FILTERS)}
       />
 
+      {data?.isPreviewFallback && (
+        <Alert tone="info" title="Preview Catalog">
+          Live API/database is currently offline — displaying 4 sample upcoming 2027 events for
+          browsing and filter preview.
+        </Alert>
+      )}
+
       {isError && (
         <Alert tone="error" title="Could not load events">
           {error instanceof Error ? error.message : 'Please try refreshing the page.'}

@@ -285,4 +285,33 @@ describe('Venuro Frontend Integration & Accessibility', () => {
       await screen.findByText(/VEN-20261212-XYZ999 cancelled\. 2 ticket\(s\) returned/i),
     ).toBeInTheDocument();
   });
+
+  it('displays 4 future sample events with preview notice when API/database is unavailable (503)', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.includes('/auth/me')) {
+        return new Response(
+          JSON.stringify({ success: false, error: { code: 'UNAUTHORIZED', message: 'No' } }),
+          {
+            status: 401,
+          },
+        );
+      }
+      return new Response(
+        JSON.stringify({ success: false, error: { code: 'DB_UNAVAILABLE', message: 'Offline' } }),
+        { status: 503 },
+      );
+    });
+
+    const Wrapper = createWrapper('/');
+    render(<AppRoutes />, { wrapper: Wrapper });
+
+    expect(await screen.findByText('Preview Catalog')).toBeInTheDocument();
+    expect(screen.getAllByText('Midnight Brass & Strings Symphony').length).toBeGreaterThanOrEqual(
+      1,
+    );
+    expect(screen.getByText('Harbor Light Charity Benefit Concert')).toBeInTheDocument();
+    expect(screen.getByText('Craft & Systems Engineering Forum')).toBeInTheDocument();
+    expect(screen.getByText('The Glass Conservatory — Opening Night')).toBeInTheDocument();
+  });
 });

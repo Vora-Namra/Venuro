@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { apiRequest } from '../../lib/apiClient';
+import { ApiClientError, apiRequest } from '../../lib/apiClient';
 import type { EventCategory, EventItem, PaginationMeta } from '../../lib/types';
+import { SAMPLE_UPCOMING_EVENTS, filterSampleEvents } from './sampleEvents';
 
 export interface EventSearchParams {
   q?: string;
@@ -55,11 +56,24 @@ export function useUpcomingEvents(params: EventSearchParams) {
   return useQuery({
     queryKey: eventKeys.search(params),
     queryFn: async () => {
-      const res = await apiRequest<EventItem[]>(buildSearchQuery(params));
-      return {
-        items: res.data,
-        meta: res.meta as PaginationMeta,
-      };
+      try {
+        const res = await apiRequest<EventItem[]>(buildSearchQuery(params));
+        return {
+          items: res.data,
+          meta: res.meta as PaginationMeta,
+          isPreviewFallback: false,
+        };
+      } catch (err) {
+        // Only fall back to sample preview catalog when the API/DB is unreachable (network or 5xx)
+        if (!(err instanceof ApiClientError) || err.status >= 500) {
+          const fallback = filterSampleEvents(params);
+          return {
+            ...fallback,
+            isPreviewFallback: true,
+          };
+        }
+        throw err;
+      }
     },
   });
 }
@@ -69,8 +83,18 @@ export function useEventDetail(id: string | undefined) {
     queryKey: eventKeys.detail(id ?? ''),
     enabled: Boolean(id),
     queryFn: async () => {
-      const res = await apiRequest<EventItem>(`/events/${id}`);
-      return res.data;
+      try {
+        const res = await apiRequest<EventItem>(`/events/${id}`);
+        return { event: res.data, isPreviewFallback: false };
+      } catch (err) {
+        if (!(err instanceof ApiClientError) || err.status >= 500) {
+          const sample = SAMPLE_UPCOMING_EVENTS.find((e) => e.id === id);
+          if (sample) {
+            return { event: sample, isPreviewFallback: true };
+          }
+        }
+        throw err;
+      }
     },
   });
 }
