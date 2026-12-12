@@ -38,7 +38,7 @@ describe('BookingsService', () => {
         replayed: false,
         statusCode: 201,
       })),
-      cancelBookingAtomic: vi.fn(async () => ({ ...sampleBooking, status: 'CANCELLED' })),
+      cancelBookingAtomic: vi.fn(async () => ({ ...sampleBooking, status: 'CANCELLED' as const })),
       listUserBookings: vi.fn(async () => ({ items: [sampleBooking], total: 1 })),
     };
 

@@ -1,7 +1,5 @@
 import type { Request, Response } from 'express';
-import { z } from 'zod';
-import { ValidationError } from '../../shared/errors';
-import { sendSuccess } from '../../shared/http';
+import { parseUuidParam, sendSuccess } from '../../shared/http';
 import type { EventsService } from './events.service';
 import type {
   AddSeatsInput,
@@ -10,16 +8,6 @@ import type {
   UpdateEventInput,
 } from './events.schema';
 import { paginationQuerySchema } from './events.schema';
-
-const uuidParamSchema = z.string().uuid('Invalid event ID format.');
-
-function parseEventId(rawId: string | undefined): string {
-  const result = uuidParamSchema.safeParse(rawId);
-  if (!result.success) {
-    throw new ValidationError('Invalid event ID format.');
-  }
-  return result.data;
-}
 
 export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
@@ -43,7 +31,7 @@ export class EventsController {
   };
 
   getById = async (req: Request, res: Response): Promise<void> => {
-    const id = parseEventId(req.params.id);
+    const id = parseUuidParam(req.params.id, 'event');
     const event = await this.eventsService.getEventById(id);
     sendSuccess(res, 200, event);
   };
@@ -55,21 +43,21 @@ export class EventsController {
   };
 
   update = async (req: Request, res: Response): Promise<void> => {
-    const id = parseEventId(req.params.id);
+    const id = parseUuidParam(req.params.id, 'event');
     const input = req.body as UpdateEventInput;
     const updated = await this.eventsService.updateEvent(id, input);
     sendSuccess(res, 200, updated);
   };
 
   addSeats = async (req: Request, res: Response): Promise<void> => {
-    const id = parseEventId(req.params.id);
+    const id = parseUuidParam(req.params.id, 'event');
     const input = req.body as AddSeatsInput;
     const updated = await this.eventsService.addSeats(id, input);
     sendSuccess(res, 200, updated);
   };
 
   remove = async (req: Request, res: Response): Promise<void> => {
-    const id = parseEventId(req.params.id);
+    const id = parseUuidParam(req.params.id, 'event');
     const outcome = await this.eventsService.deleteOrArchiveEvent(id);
     sendSuccess(res, 200, outcome);
   };

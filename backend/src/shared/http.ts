@@ -1,4 +1,16 @@
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
+import { z } from 'zod';
+import { ValidationError } from './errors';
+
+const uuidSchema = z.string().uuid();
+
+export function parseUuidParam(value: unknown, label = 'resource'): string {
+  const result = uuidSchema.safeParse(value);
+  if (!result.success) {
+    throw new ValidationError(`Invalid ${label} ID format.`);
+  }
+  return result.data;
+}
 
 export interface PaginationMeta {
   page: number;
